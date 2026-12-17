@@ -52,6 +52,8 @@ var (
 	CompactBeforeSetFinishedCompactPanic      Failpoint = goPanicFailpoint{"compactBeforeSetFinishedCompact", triggerCompact{}, AnyMember}
 	BatchCompactBeforeSetFinishedCompactPanic Failpoint = goPanicFailpoint{"compactBeforeSetFinishedCompact", triggerCompact{multiBatchCompaction: true}, AnyMember}
 	CompactAfterSetFinishedCompactPanic       Failpoint = goPanicFailpoint{"compactAfterSetFinishedCompact", triggerCompact{}, AnyMember}
+	CompactBeforeTxnUnlockBatchPanic          Failpoint = goPanicFailpoint{"compactBeforeTxnUnlockBatch", triggerCompact{multiBatchCompaction: true}, AnyMember}
+	CompactAfterTxnUnlockBatchPanic           Failpoint = goPanicFailpoint{"compactAfterTxnUnlockBatch", triggerCompact{multiBatchCompaction: true}, AnyMember}
 	RaftBeforeLeaderSendPanic                 Failpoint = goPanicFailpoint{"raftBeforeLeaderSend", nil, Leader}
 	RaftBeforeFollowerSendPanic               Failpoint = goPanicFailpoint{"raftBeforeFollowerSend", nil, Follower}
 	RaftBeforeApplySnapPanic                  Failpoint = goPanicFailpoint{"raftBeforeApplySnap", triggerBlackhole{waitTillSnapshot: true}, Follower}

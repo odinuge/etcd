@@ -87,7 +87,9 @@ func (s *store) scheduleCompaction(compactMainRev, prevCompactRev int64) (KeyVal
 			return hash, nil
 		}
 
+		// gofail: var compactBeforeTxnUnlockBatch struct{}
 		tx.Unlock()
+		// gofail: var compactAfterTxnUnlockBatch struct{}
 		// update last
 		last = RevToBytes(Revision{Main: rev.Main, Sub: rev.Sub + 1}, last)
 
